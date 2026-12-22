@@ -223,6 +223,22 @@ h2 { font-size: clamp(2rem, 4vw, 3.6rem); }
 .section-head-compact { margin-bottom: 1rem; }
 .section-head-books, .section-head-photos, .section-head-contact { margin-bottom: 2.5rem; }
 
+.partner-owner { text-align: center; color: var(--parchment) !important; font-family: var(--font-display); font-size: 1.2rem; }
+.partner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+.partner-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); }
+.partner-label { color: var(--ash); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.partner-number { color: var(--parchment); font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: 0.04em; }
+.copy-btn { min-height: 40px; padding: 0.55rem 1rem; border: 1px solid var(--gold); background: transparent; color: var(--gold); cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+.copy-btn:hover, .copy-btn:focus-visible { background: var(--gold); color: #17130a; }
+.copy-status { min-height: 1.3em; color: var(--ash); font-size: 0.8rem; }
+.partner-intl { max-width: 720px; margin: 3rem auto 0; padding: 1.75rem 2rem; border: 1px solid rgba(255,255,255,0.14); }
+.partner-intl h3 { margin-bottom: 1rem; color: var(--parchment); font-family: var(--font-display); font-size: 1.4rem; }
+.partner-intl-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid rgba(255,255,255,0.12); }
+.partner-intl-row span:first-child { color: var(--ash); }
+.partner-intl-row span:last-child { color: var(--parchment); text-align: right; overflow-wrap: anywhere; }
+.partner-note { margin: 2rem auto 0; text-align: center; }
+.partner-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
 .nav-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 1.6rem; cursor: pointer; }
 .brand { display: flex; align-items: center; gap: 0.7rem; }
 .brand img { width: 42px; height: 42px; }
@@ -300,6 +316,7 @@ textarea { min-height: 140px; resize: vertical; }
 @media (max-width: 960px) {
   .nav-toggle { display: block; }
   .service-strip, .value-list, .book-slider { grid-template-columns: repeat(2, 1fr); }
+  .partner-grid { grid-template-columns: 1fr; }
   .value-list { row-gap: 2.5rem; }
   .photo-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -315,6 +332,7 @@ textarea { min-height: 140px; resize: vertical; }
   .sermon-row .btn { justify-self: start; }
   .leader-block, .leader-block.reverse { grid-template-columns: 1fr; gap: 1.5rem; }
   .leader-block.reverse .leader-photo { order: 0; }
+  .partner-intl { padding: 1.25rem; }
   .book-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.75rem; }
   .book-card { min-width: min(72vw, 240px); scroll-snap-align: start; }
   .photo-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; }
