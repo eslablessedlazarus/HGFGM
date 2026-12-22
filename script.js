@@ -12,6 +12,47 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Partnership account number copy buttons
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var status = button.parentElement.querySelector('.copy-status');
+      var value = button.getAttribute('data-copy');
+
+      function showResult(copied) {
+        if (status) {
+          status.textContent = copied ? 'Number copied.' : 'Unable to copy. Please select the number above.';
+        }
+      }
+
+      function fallbackCopy() {
+        var field = document.createElement('textarea');
+        field.value = value;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        var copied = false;
+        try {
+          field.select();
+          copied = document.execCommand('copy');
+        } catch (error) {
+          copied = false;
+        } finally {
+          document.body.removeChild(field);
+        }
+        showResult(copied);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(function () {
+          showResult(true);
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
+  });
+
   // Book slider controls
   var slider = document.querySelector('.book-slider');
   var prevBtn = document.querySelector('[data-slide="prev"]');
